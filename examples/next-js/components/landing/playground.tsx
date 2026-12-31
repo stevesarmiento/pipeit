@@ -31,6 +31,7 @@ import { PipelineHeaderButton } from '@/components/pipeline/pipeline-header-butt
 import { TpuResultsPanel } from '@/components/pipeline';
 import { tpuEvents } from '@/lib/tpu-events';
 import { CodeBlock } from '@/components/code/code-block';
+import { SwapPreview } from './swap-preview';
 
 interface PipelineExampleConfig {
     id: string;
@@ -137,6 +138,9 @@ function PipelineExampleCard({ example }: { example: PipelineExampleConfig }) {
                 <div className="col-span-4 flex flex-col justify-start px-6">
                     <h2 className="text-2xl font-abc-diatype-medium text-gray-900 mb-2">{example.name}</h2>
                     <p className="text-sm font-berkeley-mono text-gray-600">{example.description}</p>
+                    {(example.id === 'jupiter-swap' || example.id === 'titan-swap') && (
+                        <SwapPreview example={example.id} />
+                    )}
 
                     {isTpuExample && (
                         <div className="mt-6">

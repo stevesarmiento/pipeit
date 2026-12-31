@@ -49,6 +49,11 @@ Each example includes:
 - Code view with syntax highlighting
 - Real wallet connection and execution
 
+The Jupiter and Titan cards offer a wallet-free estimate for 0.01 SOL in USDC.
+Only clicking the preview requests a Bitpont quote, using the example's slippage setting.
+The server sends the fixed pair, amount, network and slippage without a wallet address.
+The estimate clears after 20 seconds. Each demo still uses its own provider for execution.
+
 ## Project Structure
 
 ```
